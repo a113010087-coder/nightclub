@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON BISTRO & LOUNGE | 台北最狂複合式餐酒館</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-blue: #00f3ff;
+            --dark-bg: #050505;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* 霓虹文字發光效果 */
+        .neon-text-pink {
+            color: #fff;
+            text-shadow:
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink),
+                0 0 80px var(--neon-pink);
+        }
+
+        .neon-text-blue {
+            color: #fff;
+            text-shadow:
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px var(--neon-blue),
+                0 0 40px var(--neon-blue),
+                0 0 80px var(--neon-blue);
+        }
+
+        /* 霓虹邊框發光按鈕 */
+        .neon-btn {
+            position: relative;
+            display: inline-block;
+            padding: 15px 30px;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-decoration: none;
+            overflow: hidden;
+            transition: 0.2s;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue), inset 0 0 10px var(--neon-blue);
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        .neon-btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 10px var(--neon-blue), 0 0 40px var(--neon-blue), 0 0 80px var(--neon-blue);
+        }
+
+        .neon-btn-pink {
+            color: var(--neon-pink);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink), inset 0 0 10px var(--neon-pink);
+            background: rgba(255, 0, 255, 0.05);
+        }
+
+        .neon-btn-pink:hover {
+            background: var(--neon-pink);
+            color: #000;
+            box-shadow: 0 0 10px var(--neon-pink), 0 0 40px var(--neon-pink), 0 0 80px var(--neon-pink);
+        }
+
+        /* 首圖漸層疊加 */
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.8) 70%, rgba(5,5,5,1) 100%);
+        }
+
+        /* 滾動動畫 class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SVG 動畫 */
+        .svg-draw {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 3s ease-in-out forwards, neon-pulse 1.5s infinite alternate;
+        }
+
+        @keyframes draw {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes neon-pulse {
+            from { filter: drop-shadow(0 0 2px var(--neon-pink)) drop-shadow(0 0 10px var(--neon-pink)); }
+            to { filter: drop-shadow(0 0 5px var(--neon-pink)) drop-shadow(0 0 20px var(--neon-pink)) drop-shadow(0 0 30px var(--neon-pink)); }
+        }
+
+        .equalizer rect {
+            transform-origin: bottom;
+            animation: eq-bounce 0.8s infinite alternate ease-in-out;
+        }
+        .equalizer rect:nth-child(1) { animation-delay: 0.1s; }
+        .equalizer rect:nth-child(2) { animation-delay: 0.3s; }
+        .equalizer rect:nth-child(3) { animation-delay: 0.0s; }
+        .equalizer rect:nth-child(4) { animation-delay: 0.4s; }
+        .equalizer rect:nth-child(5) { animation-delay: 0.2s; }
+
+        @keyframes eq-bounce {
+            0% { transform: scaleY(0.2); fill: var(--neon-blue); filter: drop-shadow(0 0 5px var(--neon-blue)); }
+            100% { transform: scaleY(1); fill: var(--neon-pink); filter: drop-shadow(0 0 10px var(--neon-pink)); }
+        }
+
+        /* 卡片懸停特效 */
+        .menu-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.2);
+        }
+        .menu-card img {
+            transition: transform 0.5s ease;
+        }
+        .menu-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* 自訂滾動條 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-pink); border-radius: 4px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 手機版常駐底部的訂位按鈕 -->
+    <div class="fixed bottom-0 left-0 w-full z-50 p-4 bg-gradient-to-t from-black to-transparent md:hidden pointer-events-none">
+        <a href="#booking" class="neon-btn neon-btn-pink w-full text-center block pointer-events-auto text-lg rounded-md">立即訂位 RSVP</a>
+    </div>
+
+    <!-- 導覽列 -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center bg-black/50 backdrop-blur-md border-b border-white/10 rounded-b-2xl">
+            <div class="text-2xl font-black tracking-widest text-white">
+                NEON<span class="text-[#00f3ff]">BISTRO</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-bold tracking-wide">
+                <a href="#about" class="hover:text-[#ff00ff] transition-colors">關於我們</a>
+                <a href="#menu" class="hover:text-[#00f3ff] transition-colors">極致饗宴</a>
+                <a href="#vibe" class="hover:text-[#ff00ff] transition-colors">派對氛圍</a>
+                <a href="#booking" class="hover:text-[#00f3ff] transition-colors">預約包廂</a>
+            </div>
+            <a href="#booking" class="hidden md:inline-block neon-btn text-sm py-2 px-6 rounded-full">RSVP</a>
+        </div>
+    </nav>
+
+    <!-- 英雄區塊 (Hero Section) -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- 背景圖 (夜店/酒吧氛圍) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="夜店背景" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-16">
+            <!-- SVG 動畫：雞尾酒與音浪 -->
+            <div class="flex justify-center mb-6">
+                <svg width="150" height="150" viewBox="0 0 100 100" class="overflow-visible">
+                    <!-- 背景音浪 -->
+                    <g class="equalizer" transform="translate(20, 80) scale(1, -1)">
+                        <rect x="0" y="0" width="8" height="40" rx="4" />
+                        <rect x="12" y="0" width="8" height="60" rx="4" />
+                        <rect x="24" y="0" width="8" height="30" rx="4" />
+                        <rect x="36" y="0" width="8" height="70" rx="4" />
+                        <rect x="48" y="0" width="8" height="50" rx="4" />
+                    </g>
+                    <!-- 霓虹馬丁尼杯 -->
+                    <path d="M10 20 L90 20 L50 60 Z" fill="none" stroke="#ff00ff" stroke-width="4" stroke-linejoin="round" class="svg-draw" />
+                    <line x1="50" y1="60" x2="50" y2="90" stroke="#ff00ff" stroke-width="4" class="svg-draw" />
+                    <line x1="30" y1="90" x2="70" y2="90" stroke="#ff00ff" stroke-width="4" stroke-linecap="round" class="svg-draw" />
+                    <!-- 裝飾 -->
+                    <circle cx="70" cy="15" r="5" fill="none" stroke="#00f3ff" stroke-width="2" class="svg-draw" />
+                </svg>
+            </div>
+
+            <h1 class="text-5xl md:text-8xl font-black mb-4 tracking-tighter uppercase leading-tight">
+                <span class="block">Taste the</span>
+                <span class="neon-text-pink block mt-2">Rhythm</span>
+                <span class="block text-3xl md:text-5xl mt-4 font-bold text-gray-300">顛覆感官的深夜烏托邦</span>
+            </h1>
+            <p class="mt-6 text-lg md:text-xl text-gray-400 font-light tracking-wide max-w-2xl mx-auto">
+                結合頂級 Fine Dining 與狂熱百大 DJ 派對。<br>
+                在迷幻霓光中，釋放你最深層的渴望。
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#menu" class="neon-btn w-64 text-center rounded">探索酒單與菜單</a>
+                <a href="#booking" class="neon-btn neon-btn-pink w-64 text-center rounded">搶訂週末VIP包廂</a>
+            </div>
+            
+            <!-- 往下滾動提示 -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <svg class="w-6 h-6 text-[#00f3ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- 品牌理念 (About) -->
+    <section id="about" class="py-24 bg-black relative">
+        <!-- 裝飾光暈 -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-[#ff00ff] rounded-full mix-blend-screen filter blur-[150px] opacity-20"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16 relative z-10">
+            <div class="md:w-1/2 reveal">
+                <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(255,0,255,0.1)]">
+                    <img src="https://images.unsplash.com/photo-1574096079513-d8259312b785?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="調酒師" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-8">
+                        <p class="text-2xl font-bold neon-text-blue">"不只是微醺，是一場藝術展演"</p>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 reveal">
+                <h2 class="text-sm font-bold text-[#00f3ff] tracking-[0.2em] uppercase mb-2">The Concept</h2>
+                <h3 class="text-4xl md:text-5xl font-black mb-6 leading-tight">打破餐與酒的邊界<br><span class="neon-text-pink">重塑台北夜生活</span></h3>
+                <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                    NEON BISTRO 拒絕平庸。我們將米其林級別的烹飪技藝，融入狂熱的夜店靈魂。
+                    當重低音穿透胸腔，舌尖上跳躍的是大師級的創意料理與特調。在這裡，用餐本身就是一場高潮迭起的派對。
+                </p>
+                <div class="flex items-center space-x-12">
+                    <div>
+                        <p class="text-4xl font-black text-white">50+</p>
+                        <p class="text-sm text-gray-500 mt-1">原創迷幻特調</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl font-black text-white">Top 100</p>
+                        <p class="text-sm text-gray-500 mt-1">世界級DJ駐場</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 菜單/酒單 (Menu) -->
+    <section id="menu" class="py-24 relative bg-[#050505]">
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-[#00f3ff] rounded-full mix-blend-screen filter blur-[150px] opacity-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-bold text-[#ff00ff] tracking-[0.2em] uppercase mb-2">Signature Selections</h2>
+                <h3 class="text-4xl md:text-5xl font-black">極致饗宴與<span class="neon-text-blue">迷幻喉韻</span></h3>
+                <p class="mt-4 text-gray-400">觸發味蕾的消費衝動，每一口都是驚喜</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="menu-card bg-white/5 rounded-2xl overflow-hidden border border-white/10 reveal cursor-pointer group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="迷幻星雲特調" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-black/60 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-[#ff00ff] border border-[#ff00ff]/30">熱銷 NO.1</div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#ff00ff] to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <h4 class="text-2xl font-bold mb-2">迷幻星雲 <span class="text-sm text-gray-500 font-normal ml-2">Psychedelic Nebula</span></h4>
+                        <p class="text-gray-400 text-sm mb-4">琴酒基底 / 蝶豆花 / 荔枝晶球 / 乾冰煙霧視覺</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[#00f3ff] font-bold text-xl">$450</span>
+                            <span class="text-xs border border-gray-600 px-2 py-1 rounded text-gray-300">酒感：中等</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="menu-card bg-white/5 rounded-2xl overflow-hidden border border-white/10 reveal delay-100 cursor-pointer group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="炙烤戰斧牛排" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#00f3ff] to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <h4 class="text-2xl font-bold mb-2">極度誘惑戰斧牛 <span class="text-sm text-gray-500 font-normal ml-2">Tomahawk Steak</span></h4>
+                        <p class="text-gray-400 text-sm mb-4">Prime級帶骨肋眼 / 松露紅酒醬 / 桌邊火焰秀</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[#00f3ff] font-bold text-xl">$3,280</span>
+                            <span class="text-xs border border-gray-600 px-2 py-1 rounded text-gray-300">適合 2-3 人</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="menu-card bg-white/5 rounded-2xl overflow-hidden border border-white/10 reveal delay-200 cursor-pointer group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1625937751853-9a3d4f131584?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="松露起司熔岩" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#ff00ff] to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <h4 class="text-2xl font-bold mb-2">罪惡松露熔岩薯條 <span class="text-sm text-gray-500 font-normal ml-2">Truffle Lava Fries</span></h4>
+                        <p class="text-gray-400 text-sm mb-4">現刨黑松露 / 三重起司熱熔 / 酥脆粗切薯條</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-[#00f3ff] font-bold text-xl">$380</span>
+                            <span class="text-xs border border-gray-600 px-2 py-1 rounded text-gray-300">必點下酒菜</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 reveal">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors underline decoration-[#ff00ff] underline-offset-8">查看完整菜單與酒單 &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 氛圍藝廊 (Vibe & Gallery) -->
+    <section id="vibe" class="py-0 relative">
+        <div class="flex flex-col md:flex-row h-auto md:h-[600px]">
+            <!-- 文字區 -->
+            <div class="md:w-1/3 bg-[#111] p-12 md:p-16 flex flex-col justify-center reveal z-10 border-r border-white/10">
+                <h2 class="text-4xl font-black mb-6 uppercase"><span class="neon-text-blue">沉浸式</span><br>狂歡體驗</h2>
+                <p class="text-gray-400 mb-8 leading-relaxed">
+                    頂級音響系統、全景環繞 LED 視覺、獨立隱密 VIP 包廂。
+                    不論是週末狂歡還是私人派對，這裡是全台北顏值與能量密度最高的集散地。
+                </p>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center text-sm font-bold text-white">
+                        <svg class="w-5 h-5 text-[#ff00ff] mr-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                        每週五、六百大 DJ 駐場
+                    </li>
+                    <li class="flex items-center text-sm font-bold text-white">
+                        <svg class="w-5 h-5 text-[#00f3ff] mr-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                        專屬管家桌邊服務 (VIP限定)
+                    </li>
+                    <li class="flex items-center text-sm font-bold text-white">
+                        <svg class="w-5 h-5 text-[#ff00ff] mr-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                        生日派對專屬浮誇香檳秀
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- 照片牆 -->
+            <div class="md:w-2/3 grid grid-cols-2 grid-rows-2 h-[500px] md:h-full">
+                <div class="relative overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="夜店舞池" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>
+                </div>
+                <div class="relative overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1516997180182-5813fdc769b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="香檳" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-1">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>
+                </div>
+                <div class="relative overflow-hidden group col-span-2 md:col-span-1">
+                    <img src="https://images.unsplash.com/photo-1542282811-943ef1a67779?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="DJ 表演" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>
+                </div>
+                <div class="relative overflow-hidden group hidden md:block">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="霓虹燈管" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-[#ff00ff]/20 mix-blend-overlay group-hover:opacity-0 transition-opacity"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 預約/轉換區塊 (Booking CTA) -->
+    <section id="booking" class="py-24 relative overflow-hidden bg-black">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute w-full h-[1px] bg-[#00f3ff] top-1/4 shadow-[0_0_10px_#00f3ff]"></div>
+            <div class="absolute w-full h-[1px] bg-[#ff00ff] top-2/4 shadow-[0_0_10px_#ff00ff]"></div>
+            <div class="absolute w-full h-[1px] bg-[#00f3ff] top-3/4 shadow-[0_0_10px_#00f3ff]"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-6 relative z-10 bg-[#0a0a0a]/90 backdrop-blur-xl p-10 md:p-16 rounded-3xl border border-white/10 shadow-2xl reveal">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">本週末包廂 <span class="neon-text-pink animate-pulse">即將售罄</span></h2>
+                <p class="text-gray-300">別讓完美的夜晚留下遺憾，立即預約您的專屬微醺時空。</p>
+            </div>
+
+            <form class="space-y-6" onsubmit="event.preventDefault(); alert('訂位請求已送出！我們將盡快與您聯繫。');">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-400 mb-2">姓名 Name</label>
+                        <input type="text" required class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#00f3ff] focus:ring-1 focus:ring-[#00f3ff] transition-colors" placeholder="請輸入姓名">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-400 mb-2">手機 Mobile</label>
+                        <input type="tel" required class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#00f3ff] focus:ring-1 focus:ring-[#00f3ff] transition-colors" placeholder="09xx-xxx-xxx">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-400 mb-2">日期 Date</label>
+                        <input type="date" required class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#00f3ff] focus:ring-1 focus:ring-[#00f3ff] transition-colors color-scheme-dark">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-400 mb-2">人數 Guests</label>
+                        <select class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#00f3ff] focus:ring-1 focus:ring-[#00f3ff] transition-colors appearance-none">
+                            <option>1-2 人 (吧台/小桌)</option>
+                            <option>3-4 人 (一般桌)</option>
+                            <option>5-8 人 (沙發座)</option>
+                            <option>8人以上 (VIP包廂 低消限制)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-400 mb-2">預訂時段 Time</label>
+                        <select class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#00f3ff] focus:ring-1 focus:ring-[#00f3ff] transition-colors appearance-none">
+                            <option>19:00 (晚餐時段)</option>
+                            <option>21:00 (微醺時段)</option>
+                            <option>23:00 (狂歡派對時段)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full neon-btn neon-btn-pink text-xl py-4 mt-8 rounded-lg font-black tracking-widest">
+                    確認預約 CONFIRM BOOKING
+                </button>
+            </form>
+            <p class="text-center text-xs text-gray-500 mt-6">* VIP包廂預訂需支付訂金，送出後將有專人與您聯繫確認。</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#050505] border-t border-white/5 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="text-3xl font-black tracking-widest text-white mb-4">
+                    NEON<span class="text-[#ff00ff]">BISTRO</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+                    打破傳統餐飲框架，結合視覺、聽覺與味覺的終極感官體驗。台北夜生活最耀眼的霓虹指標。
+                </p>
+                <!-- 社群媒體 Icons -->
+                <div class="flex space-x-4 mt-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#ff00ff] transition-colors text-white">IG</a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#00f3ff] transition-colors text-white">FB</a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors text-white">LINE</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Contact</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li>台北市信義區松壽路 X 號 X 樓</li>
+                    <li>訂位專線：02-XXXX-XXXX</li>
+                    <li>合作洽詢：info@neonbistro.com</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider">Hours</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li>週日 - 週四：18:00 - 02:00</li>
+                    <li>週五 - 週六：18:00 - 04:00</li>
+                    <li class="text-[#ff00ff] mt-2">每週一公休 (Private Event Only)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-xs border-t border-white/5 pt-8">
+            &copy; 2026 NEON BISTRO & LOUNGE. All Rights Reserved. <br class="md:hidden">Designed for the Night.
+        </div>
+    </footer>
+
+    <!-- JavaScript 交互邏輯 -->
+    <script>
+        // 滾動時導覽列背景變更
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.querySelector('div').classList.remove('bg-black/50', 'border-b');
+                navbar.querySelector('div').classList.add('bg-black/90', 'border-b', 'border-[#ff00ff]/30');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.querySelector('div').classList.add('bg-black/50', 'border-b');
+                navbar.querySelector('div').classList.remove('bg-black/90', 'border-[#ff00ff]/30');
+            }
+        });
+
+        // 滾動元素浮現動畫 (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15, // 元素出現 15% 時觸發
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // 動畫只播放一次
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // 平滑滾動修復 (針對 Safari 等部分瀏覽器)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
